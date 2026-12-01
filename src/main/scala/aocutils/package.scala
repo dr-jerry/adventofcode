@@ -1,8 +1,4 @@
-import com.twitter.finagle.http._
-import com.twitter.finagle.{Failure, Http, Service}
-import com.twitter.finagle.http.{Method, Request, Response}
-import com.twitter.util.{Await, Future}
-
+import sttp.client4._
 import scala.collection.mutable.ArrayBuffer
 import scala.io.Source
 
@@ -31,14 +27,17 @@ package object aocutils {
   def getFromAOC(year: Int, day: Int): String = {
     val cookieContents = Source.fromInputStream(this.getClass.getResourceAsStream("sessionID")).getLines().toList(0)
     println(s"cookieContents is $cookieContents")
-    val client: Service[Request, Response] = Http.client.withTlsWithoutValidation.newService("www.adventofcode.com:443")
+    val backend = DefaultSyncBackend()
+    val response = basicRequest
+    .header("cookie", cookieContents)
+    .get(uri"https://adventofcode.com/$year/day/$day/input")
 
-    val request = Request(Method.Get, s"https://adventofcode/$year/day/$day/input")
-    // extract cookie contents from browserrequest, store in file aocutils/sessionID
-    request.headerMap.add("cookie", cookieContents)
-    val response: Future[Response] = client(request)
-    val result = Await.result(response).getContentString()
-    result
+      //.withDefaultHeaders(Map("User-Agent" -> "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/
+      .send(backend)      //Http.client.withTlsWithoutValidation.newService("www.adventofcode.com:443")
+    response.body match { 
+      case Left(err) => throw new Exception(s"Error getting input from AOC: $err")
+      case Right(input) => input
+    }
   }
 
   // Points, coordinates.
@@ -159,15 +158,15 @@ package object aocutils {
     def apply(re: Double) = new Complex(re)
 
     // Implicit conversions
-    implicit def fromDouble(d: Double) = new Complex(d)
+    implicit def fromDouble(d: Double): Complex = new Complex(d)
 
-    implicit def fromFloat(f: Float) = new Complex(f)
+    implicit def fromFloat(f: Float): Complex = new Complex(f)
 
-    implicit def fromLong(l: Long) = new Complex(l)
+    implicit def fromLong(l: Long): Complex = new Complex(l)
 
-    implicit def fromInt(i: Int) = new Complex(i)
+    implicit def fromInt(i: Int): Complex = new Complex(i)
 
-    implicit def fromShort(s: Short) = new Complex(s)
+    //implicit def fromShort(s: Short):  = new Complex(s)
   }
 
   import Complex._

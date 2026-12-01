@@ -77,7 +77,7 @@ object Day19 extends App {
        scan2 <- (0 to array.size).combinations(2)
        one <- sets.find(tup => tup._1.scanner == scan2(0))
        two <- sets.find(tup => tup._1.scanner == scan2(1))
-       if (one != None && two != None)
+       //if (one != None && two != None)
   } yield (s"${scan2(0)}-${scan2(1)}", (one._1,two._1),(one._1,two._2),(one._2,two._1),(one._2,two._2))).groupBy(tup => tup._1)
 
    val mappedObservations = c2c.keys.map(key => {

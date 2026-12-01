@@ -56,12 +56,13 @@ object Day16 extends App {
           var argList = List[Packet]()
           var result = Literal("1", 0)
           println(s"bitsize is $bitSize")
-          do {
+          while ({
             var (res, foc) = parseBinary(focus, 1)
             focus = foc
             //println(s"foc is $foc (${foc.size})")
             argList = argList.appended(res)
-          } while (focus.size > 10)
+            focus.size > 10
+          }) do()
           val op = Operator(Integer.valueOf(operator, 2).toString, Integer.valueOf(version, 2), argList)
           val rest = rem2.substring(bitSize + 1)
           println(s"returning from bitsize $bitSize")
