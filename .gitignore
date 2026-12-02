@@ -9,3 +9,4 @@ src/main/resources/aocutils/sessionID
 .bsp/
 .vscode/
 .metals/
+**/sesssionID
