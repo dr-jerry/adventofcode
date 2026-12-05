@@ -54,7 +54,7 @@ object Day03 {
     }
 
 
-    @main def main(): Unit = {
+    @main def runDay03(): Unit = {
         println("Day03")
         val tests = Map(
             "#..#\n.##.\n.##.\n#..#" -> "2",

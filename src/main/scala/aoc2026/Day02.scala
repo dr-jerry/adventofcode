@@ -43,7 +43,7 @@ object Day02 {
         distance.toString
     }
      
-    @main def main(): Unit = {
+    @main def runDay02(): Unit = {
         println("Day02")
         val tests = Map(
             "obbvb" -> "16",
@@ -76,3 +76,4 @@ object Day02 {
         println("initial formula: " + ((real2.size) * 6 - 4 - 1) + ", 6n - 5: " + (real2.size * 6 - 5))
     }
 }
+
